@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, NORA · 05.12</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            midnight: '#090d16',
+            slateCard: '#111827',
+            slateBorder: '#1f2937',
+            gold: {
+              300: '#fcd34d',
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #070b14;
+      color: #f3f4f6;
+      overflow-x: hidden;
+    }
+
+    /* Professional Birthday Atmospheric Backdrop */
+    .celebration-bg {
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(251, 191, 36, 0.16), transparent 65%),
+        radial-gradient(ellipse 55% 45% at 88% 28%, rgba(244, 114, 182, 0.08), transparent 65%),
+        radial-gradient(ellipse 60% 50% at 12% 72%, rgba(56, 189, 248, 0.08), transparent 65%),
+        radial-gradient(ellipse 70% 45% at 50% 108%, rgba(245, 158, 11, 0.12), transparent 65%),
+        linear-gradient(180deg, #070b14 0%, #0b1222 50%, #070b14 100%);
+    }
+
+    .celebration-grid {
+      background-image: radial-gradient(rgba(251, 191, 36, 0.18) 1px, transparent 1px);
+      background-size: 34px 34px;
+      mask-image: radial-gradient(ellipse 75% 70% at 50% 40%, black 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 40%, black 30%, transparent 100%);
+    }
+
+    @keyframes driftOrb {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.65; }
+      50% { transform: translate3d(0, -18px, 0) scale(1.06); opacity: 0.9; }
+    }
+    .orb-float {
+      animation: driftOrb 11s ease-in-out infinite;
+    }
+    .orb-float-slow {
+      animation: driftOrb 15s ease-in-out infinite reverse;
+    }
+
+    /* Ambient Glows */
+    .ambient-glow {
+      background: radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.14) 0%, rgba(15, 23, 42, 0) 68%);
+    }
+
+    /* Passcode Shake Animation */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-10px); }
+      40% { transform: translateX(10px); }
+      60% { transform: translateX(-7px); }
+      80% { transform: translateX(7px); }
+    }
+    .animate-shake {
+      animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+    }
+
+    /* Gift Box Floating & Opening */
+    @keyframes floatBox {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+    .gift-float {
+      animation: floatBox 3.2s ease-in-out infinite;
+    }
+
+    @keyframes lidOpen {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      40% { transform: translateY(-45px) rotate(-14deg); opacity: 1; }
+      100% { transform: translateY(-110px) rotate(-25deg) scale(0.85); opacity: 0; }
+    }
+    .lid-opened {
+      animation: lidOpen 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Vinyl Spin */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vinyl-spin {
+      animation: spinSlow 7s linear infinite;
+    }
+
+    /* Jar Shake */
+    @keyframes jarShake {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-11deg) scale(1.04); }
+      40% { transform: rotate(11deg) scale(1.04); }
+      60% { transform: rotate(-8deg) scale(1.02); }
+      80% { transform: rotate(8deg) scale(1.02); }
+    }
+    .animate-jar {
+      animation: jarShake 0.55s ease-in-out;
+    }
+
+    /* Fade Up Reveal */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s ease-out, transform 0.75s ease-out;
+    }
+    .reveal-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090d16;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1f2937;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #d97706;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-500/30 selection:text-amber-200 relative">
+
+  <!-- Layered Birthday Celebration Background -->
+  <div aria-hidden="true" class="fixed inset-0 z-0 pointer-events-none overflow-hidden celebration-bg">
+    <div class="absolute inset-0 celebration-grid opacity-40"></div>
+    <div class="orb-float absolute -top-24 left-1/2 -translate-x-1/2 w-[540px] h-[340px] rounded-full bg-amber-500/[0.12] blur-[110px]"></div>
+    <div class="orb-float-slow absolute top-[32%] -right-24 w-[380px] h-[380px] rounded-full bg-rose-400/[0.08] blur-[120px]"></div>
+    <div class="orb-float absolute bottom-[10%] -left-24 w-[400px] h-[400px] rounded-full bg-sky-400/[0.08] blur-[120px]"></div>
+    <canvas id="bg-ambient-canvas" class="absolute inset-0 w-full h-full"></canvas>
+  </div>
+
+  <!-- Confetti Canvas Overlay -->
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900/95 border border-amber-500/40 text-amber-200 px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium shadow-2xl opacity-0 pointer-events-none transition-all duration-300 backdrop-blur-md">
+    Message updated
+  </div>
+
+  <!-- =========================================================
+       STAGE 1: PASSCODE LOCK SCREEN (Passcode: 07022026)
+  ========================================================== -->
+  <section id="stage-passcode" class="min-h-screen flex flex-col items-center justify-center px-4 py-8 relative z-10 ambient-glow transition-opacity duration-700">
+    <div class="w-full max-w-sm bg-slate-900/80 border border-slate-800/90 backdrop-blur-xl rounded-3xl p-6 sm:p-8 shadow-2xl text-center">
+      <!-- Lock Emblem -->
+      <div class="w-12 h-12 mx-auto mb-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+        </svg>
+      </div>
+
+      <p class="text-[11px] uppercase tracking-[0.25em] text-amber-400/90 font-semibold mb-1">Private Access · 05.12</p>
+      <h1 class="font-serif text-2xl sm:text-3xl font-semibold text-white mb-1.5">For NORA</h1>
+      <p class="text-xs text-slate-400 mb-6">Enter the 8-digit passcode to unlock your gift</p>
+
+      <!-- 8-Digit Dots Indicator -->
+      <div id="passcode-dots" class="flex items-center justify-center gap-2.5 mb-2">
+        <span class="dot w-3 h-3 rounded-full border border-slate-600 transition-all duration-200"></span>
+        <span class="dot w-3 h-3 rounded-full border border-slate-600 transition-all duration-200"></span>
+        <span class="dot w-3 h-3 rounded-full border border-slate-600 transition-all duration-200"></span>
+        <span class="dot w-3 h-3 rounded-full border border-slate-600 transition-all duration-200"></span>
+        <span class="dot w-3 h-3 rounded-full border border-slate-600 transition-all duration-200"></span>
+        <span class="dot w-3 h-3 rounded-full border border-slate-600 transition-all duration-200"></span>
+        <span class="dot w-3 h-3 rounded-full border border-slate-600 transition-all duration-200"></span>
+        <span class="dot w-3 h-3 rounded-full border border-slate-600 transition-all duration-200"></span>
+      </div>
+
+      <div id="passcode-feedback" class="h-5 text-xs font-mono text-amber-400/80 mb-4">
+        Hint: Our special date (DDMMYYYY)
+      </div>
+
+      <!-- Numeric Keypad -->
+      <div class="grid grid-cols-3 gap-2.5 sm:gap-3 max-w-[260px] mx-auto select-none">
+        <button type="button" onclick="pressDigit('1')" class="keypad-btn h-[52px] flex items-center justify-center rounded-2xl bg-slate-800/70 hover:bg-slate-800 active:scale-95 border border-slate-700/60 text-lg font-medium text-white transition">1</button>
+        <button type="button" onclick="pressDigit('2')" class="keypad-btn h-[52px] flex items-center justify-center rounded-2xl bg-slate-800/70 hover:bg-slate-800 active:scale-95 border border-slate-700/60 text-lg font-medium text-white transition">2</button>
+        <button type="button" onclick="pressDigit('3')" class="keypad-btn h-[52px] flex items-center justify-center rounded-2xl bg-slate-800/70 hover:bg-slate-800 active:scale-95 border border-slate-700/60 text-lg font-medium text-white transition">3</button>
+
+        <button type="button" onclick="pressDigit('4')" class="keypad-btn h-[52px] flex items-center justify-center rounded-2xl bg-slate-800/70 hover:bg-slate-800 active:scale-95 border border-slate-700/60 text-lg font-medium text-white transition">4</button>
+        <button type="button" onclick="pressDigit('5')" class="keypad-btn h-[52px] flex items-center justify-center rounded-2xl bg-slate-800/70 hover:bg-slate-800 active:scale-95 border border-slate-700/60 text-lg font-medium text-white transition">5</button>
+        <button type="button" onclick="pressDigit('6')" class="keypad-btn h-[52px] flex items-center justify-center rounded-2xl bg-slate-800/70 hover:bg-slate-800 active:scale-95 border border-slate-700/60 text-lg font-medium text-white transition">6</button>
+
+        <button type="button" onclick="pressDigit('7')" class="keypad-btn h-[52px] flex items-center justify-center rounded-2xl bg-slate-800/70 hover:bg-slate-800 active:scale-95 border border-slate-700/60 text-lg font-medium text-white transition">7</button>
+        <button type="button" onclick="pressDigit('8')" class="keypad-btn h-[52px] flex items-center justify-center rounded-2xl bg-slate-800/70 hover:bg-slate-800 active:scale-95 border border-slate-700/60 text-lg font-medium text-white transition">8</button>
+        <button type="button" onclick="pressDigit('9')" class="keypad-btn h-[52px] flex items-center justify-center rounded-2xl bg-slate-800/70 hover:bg-slate-800 active:scale-95 border border-slate-700/60 text-lg font-medium text-white transition">9</button>
+
+        <button type="button" onclick="clearDigits()" class="h-[52px] flex items-center justify-center rounded-2xl bg-slate-800/40 hover:bg-slate-800/80 active:scale-95 border border-slate-800 text-xs uppercase tracking-wider font-semibold text-slate-400 transition">Clear</button>
+        <button type="button" onclick="pressDigit('0')" class="keypad-btn h-[52px] flex items-center justify-center rounded-2xl bg-slate-800/70 hover:bg-slate-800 active:scale-95 border border-slate-700/60 text-lg font-medium text-white transition">0</button>
+        <button type="button" onclick="deleteDigit()" aria-label="Backspace" class="h-[52px] rounded-2xl bg-slate-800/40 hover:bg-slate-800/80 active:scale-95 border border-slate-800 flex items-center justify-center text-slate-300 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9.75L14.25 12m0 0l2.25 2.25M14.25 12l2.25-2.25M14.25 12L12 14.25m-2.58 4.92l-6.375-6.375a1.125 1.125 0 010-1.59L9.42 4.83c.211-.211.498-.33.796-.33H19.5a2.25 2.25 0 012.25 2.25v10.5a2.25 2.25 0 01-2.25 2.25h-9.284c-.298 0-.585-.119-.796-.33z" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Subtle Quick-Fill Helper -->
+      <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500">
+        <span>Code: <span class="font-mono text-slate-400">07022026</span></span>
+        <button type="button" onclick="autoFillPasscode()" class="text-amber-400/80 hover:text-amber-300 underline underline-offset-4 transition">
+          Auto-fill
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STAGE 2: INTERACTIVE GIFT BOX REVEAL
+  ========================================================== -->
+  <section id="stage-gift" class="hidden min-h-screen flex flex-col items-center justify-center px-4 text-center relative z-10 ambient-glow">
+    <p class="text-xs uppercase tracking-[0.28em] text-amber-400 font-semibold mb-3">Unlocked · 07.02.2026</p>
+    <h2 class="font-serif text-3xl sm:text-4xl text-white font-semibold mb-2">Something Special For You</h2>
+    <p class="text-sm text-slate-400 max-w-xs mx-auto mb-12">Tap the box below to open your birthday surprise, Nora.</p>
+
+    <!-- Custom SVG Gift Box -->
+    <button id="gift-box-btn" type="button" onclick="openGiftBox()" class="group relative focus:outline-none gift-float p-4 cursor-pointer">
+      <span class="block absolute -inset-6 bg-amber-500/15 rounded-full blur-2xl group-hover:bg-amber-500/25 transition duration-500"></span>
+      <svg class="w-44 h-44 sm:w-52 sm:h-52 relative z-10 overflow-visible drop-shadow-[0_20px_35px_rgba(245,158,11,0.22)]" viewBox="0 0 200 200" fill="none">
+        <!-- Box Base -->
+        <rect x="36" y="84" width="128" height="92" rx="12" fill="#1e293b" stroke="#fbbf24" stroke-width="2.5"/>
+        <!-- Vertical Gold Ribbon on Base -->
+        <rect x="88" y="84" width="24" height="92" fill="#f59e0b"/>
+        <rect x="93" y="84" width="14" height="92" fill="#fbbf24"/>
+
+        <!-- Box Lid Group (Animates on tap) -->
+        <g id="gift-lid" style="transform-box: view-box; transform-origin: 40px 84px;">
+          <rect x="28" y="60" width="144" height="26" rx="8" fill="#0f172a" stroke="#fbbf24" stroke-width="2.5"/>
+          <rect x="88" y="60" width="24" height="26" fill="#f59e0b"/>
+          <!-- Ribbon Bow -->
+          <path d="M100 60C100 60 72 34 62 46C52 58 84 60 100 60Z" fill="#fbbf24" stroke="#d97706" stroke-width="2"/>
+          <path d="M100 60C100 60 128 34 138 46C148 58 116 60 100 60Z" fill="#fbbf24" stroke="#d97706" stroke-width="2"/>
+          <circle cx="100" cy="58" r="7" fill="#fef3c7"/>
+        </g>
+      </svg>
+      <span class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-medium group-hover:bg-amber-500/25 transition">
+        Tap to open gift
+      </span>
+    </button>
+  </section>
+
+  <!-- =========================================================
+       STAGE 3: MAIN BIRTHDAY EXPERIENCE
+  ========================================================== -->
+  <main id="stage-main" class="hidden pb-24 relative z-10">
+
+    <!-- Top Floating Utility Bar -->
+    <header class="sticky top-0 z-40 bg-midnight/80 backdrop-blur-md border-b border-slate-800/70">
+      <div class="max-w-3xl mx-auto px-4 h-14 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span class="font-mono text-xs tracking-widest text-slate-300 uppercase">NORA · 05.12</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="relockPage()" title="Lock Screen" class="p-2 rounded-full border border-slate-800 bg-slate-900/80 text-slate-400 hover:text-white transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative pt-16 pb-14 px-4 text-center ambient-glow overflow-hidden">
+      <!-- Subtle Celebratory Halo Backdrop -->
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 flex items-center justify-center">
+        <div class="w-[340px] h-[340px] sm:w-[460px] sm:h-[460px] rounded-full border border-amber-400/10"></div>
+        <div class="absolute w-[240px] h-[240px] sm:w-[340px] sm:h-[340px] rounded-full border border-amber-300/10"></div>
+        <span class="absolute font-serif text-[120px] sm:text-[170px] font-bold tracking-tight text-amber-400/[0.03] select-none">05·12</span>
+      </div>
+
+      <div class="max-w-2xl mx-auto relative z-10">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 font-mono text-xs tracking-widest mb-6">
+          <span>05 · 12</span>
+          <span class="text-amber-500/50">|</span>
+          <span>CHAPTER NEW</span>
+        </div>
+
+        <h1 class="font-serif text-4xl sm:text-6xl font-bold tracking-tight text-white mb-4 leading-tight">
+          Happy Birthday, <span id="hero-name" class="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-amber-500">NORA</span>
+        </h1>
+
+        <p class="text-slate-400 text-sm sm:text-base max-w-lg mx-auto leading-relaxed mb-8">
+          Today is all about celebrating the person you are—your calm energy, your drive, and every moment that makes life better with you in it.
+        </p>
+
+        <!-- Quick Jump Pills -->
+        <div class="flex flex-wrap items-center justify-center gap-2 text-xs">
+          <a href="#section-keepsakes" class="px-3.5 py-2 rounded-full bg-slate-900 border border-slate-800 hover:border-amber-500/40 text-slate-300 transition">Keepsakes</a>
+          <a href="#section-letter" class="px-3.5 py-2 rounded-full bg-slate-900 border border-slate-800 hover:border-amber-500/40 text-slate-300 transition">The Letter</a>
+          <a href="#section-memories" class="px-3.5 py-2 rounded-full bg-slate-900 border border-slate-800 hover:border-amber-500/40 text-slate-300 transition">Memories</a>
+          <a href="#section-story" class="px-3.5 py-2 rounded-full bg-slate-900 border border-slate-800 hover:border-amber-500/40 text-slate-300 transition">Our Story</a>
+          <a href="#section-playlist" class="px-3.5 py-2 rounded-full bg-slate-900 border border-slate-800 hover:border-amber-500/40 text-slate-300 transition">Playlist</a>
+          <a href="#section-jar" class="px-3.5 py-2 rounded-full bg-slate-900 border border-slate-800 hover:border-amber-500/40 text-slate-300 transition">Gratitude Jar</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="max-w-3xl mx-auto px-4 space-y-20">
+
+      <!-- 1. INTERACTIVE KEEPSAKE RECORDS (Masculine twist on the digital bouquet) -->
+      <section id="section-keepsakes" class="reveal-section scroll-mt-20">
+        <div class="text-center mb-8">
+          <p class="font-mono text-xs uppercase tracking-[0.22em] text-amber-400 mb-1.5">01 · Interactive Keepsakes</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-white">Tap a Record For a Note</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">Four little things that always remind me of you</p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4">
+          <!-- Record 1 -->
+          <button id="keepsake-btn-0" type="button" onclick="openKeepsake(0)" class="keepsake-card group bg-slate-900 border border-amber-500/60 ring-1 ring-amber-400/40 rounded-2xl p-4 text-center transition-all duration-300 hover:-translate-y-1">
+            <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-gradient-to-tr from-slate-950 via-slate-800 to-amber-500/30 border-2 border-amber-500/40 flex items-center justify-center shadow-lg group-hover:scale-105 transition">
+              <div class="w-5 h-5 rounded-full bg-amber-400 flex items-center justify-center">
+                <div class="w-1.5 h-1.5 rounded-full bg-slate-950"></div>
+              </div>
+            </div>
+            <h3 class="text-sm font-semibold text-white mb-0.5">Midnight Coffee</h3>
+            <p class="text-[11px] text-amber-400/80">Tap to read</p>
+          </button>
+
+          <!-- Record 2 -->
+          <button id="keepsake-btn-1" type="button" onclick="openKeepsake(1)" class="keepsake-card group bg-slate-900/80 hover:bg-slate-900 border border-slate-800 hover:border-amber-500/50 rounded-2xl p-4 text-center transition-all duration-300 hover:-translate-y-1">
+            <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-gradient-to-tr from-slate-950 via-slate-800 to-sky-500/30 border-2 border-sky-400/40 flex items-center justify-center shadow-lg group-hover:scale-105 transition">
+              <div class="w-5 h-5 rounded-full bg-sky-400 flex items-center justify-center">
+                <div class="w-1.5 h-1.5 rounded-full bg-slate-950"></div>
+              </div>
+            </div>
+            <h3 class="text-sm font-semibold text-white mb-0.5">Long Drives</h3>
+            <p class="text-[11px] text-amber-400/80">Tap to read</p>
+          </button>
+
+          <!-- Record 3 -->
+          <button id="keepsake-btn-2" type="button" onclick="openKeepsake(2)" class="keepsake-card group bg-slate-900/80 hover:bg-slate-900 border border-slate-800 hover:border-amber-500/50 rounded-2xl p-4 text-center transition-all duration-300 hover:-translate-y-1">
+            <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-gradient-to-tr from-slate-950 via-slate-800 to-emerald-500/30 border-2 border-emerald-400/40 flex items-center justify-center shadow-lg group-hover:scale-105 transition">
+              <div class="w-5 h-5 rounded-full bg-emerald-400 flex items-center justify-center">
+                <div class="w-1.5 h-1.5 rounded-full bg-slate-950"></div>
+              </div>
+            </div>
+            <h3 class="text-sm font-semibold text-white mb-0.5">Your Calm</h3>
+            <p class="text-[11px] text-amber-400/80">Tap to read</p>
+          </button>
+
+          <!-- Record 4 -->
+          <button id="keepsake-btn-3" type="button" onclick="openKeepsake(3)" class="keepsake-card group bg-slate-900/80 hover:bg-slate-900 border border-slate-800 hover:border-amber-500/50 rounded-2xl p-4 text-center transition-all duration-300 hover:-translate-y-1">
+            <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-gradient-to-tr from-slate-950 via-slate-800 to-purple-500/30 border-2 border-purple-400/40 flex items-center justify-center shadow-lg group-hover:scale-105 transition">
+              <div class="w-5 h-5 rounded-full bg-purple-400 flex items-center justify-center">
+                <div class="w-1.5 h-1.5 rounded-full bg-slate-950"></div>
+              </div>
+            </div>
+            <h3 class="text-sm font-semibold text-white mb-0.5">Next Chapter</h3>
+            <p class="text-[11px] text-amber-400/80">Tap to read</p>
+          </button>
+        </div>
+
+        <!-- Keepsake Note Display Box -->
+        <div id="keepsake-display" class="mt-4 bg-slate-900/90 border border-amber-500/30 rounded-2xl p-5 sm:p-6 transition-all duration-300">
+          <div class="flex items-center justify-between mb-2">
+            <span id="keepsake-title" class="font-serif text-lg font-semibold text-amber-300">Midnight Coffee</span>
+            <span id="keepsake-tag" class="font-mono text-[11px] text-slate-400">TRACK 01 / 04</span>
+          </div>
+          <p id="keepsake-body" class="text-sm text-slate-300 leading-relaxed">
+            Whether we're talking about big plans or nothing at all, time always slows down in the best way when I'm around you.
+          </p>
+        </div>
+      </section>
+
+      <!-- 2. A LETTER FOR YOU -->
+      <section id="section-letter" class="reveal-section scroll-mt-20">
+        <div class="bg-gradient-to-b from-slate-900 to-slate-900/70 border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-xl relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-40 h-40 bg-amber-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+          <p class="font-mono text-xs uppercase tracking-[0.22em] text-amber-400 mb-2">02 · A Letter For You</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-white mb-6">Dear Nora,</h2>
+
+          <div class="space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed font-normal">
+            <p>
+              Happy Birthday! On this 05.12, I wanted to make something personal just for you—a small corner on the internet that holds a few of the reasons I appreciate you so much.
+            </p>
+            <p>
+              I admire the way you carry yourself: steady, genuine, and thoughtful even on busy days. You have a rare way of making people around you feel grounded and valued without ever trying too hard.
+            </p>
+            <p>
+              As you step into this new year of your life, I hope every goal you've been quietly working toward starts falling into place. May this year bring you good health, clear wins, peace of mind, and plenty of reasons to smile.
+            </p>
+          </div>
+
+          <div class="mt-8 pt-6 border-t border-slate-800/80 flex items-center justify-between">
+            <div>
+              <p class="text-xs text-slate-500">Always cheering for you,</p>
+              <p class="font-serif italic text-lg text-amber-300 mt-0.5">Yours truly</p>
+            </div>
+            <span class="font-mono text-xs text-slate-500">05.12 · 07.02.2026</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. A COLLECTION OF MEMORIES -->
+      <section id="section-memories" class="reveal-section scroll-mt-20">
+        <div class="text-center mb-8">
+          <p class="font-mono text-xs uppercase tracking-[0.22em] text-amber-400 mb-1.5">03 · Snapshot Gallery</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-white">A Collection of Memories</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">Six captured moments in full frame</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <!-- Memory Card 1 -->
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 shadow-lg">
+            <div class="h-72 sm:h-80 rounded-xl overflow-hidden bg-slate-950/70 border border-slate-700/60">
+              <img src="photo_2026-12-05_13-32-15.jpg" alt="Memory 1" class="w-full h-full object-contain" />
+            </div>
+            <div class="pt-3 px-1 flex items-center justify-between">
+              <p class="text-xs font-medium text-slate-200">The day everything clicked</p>
+              <span class="font-mono text-[11px] text-amber-400/80">#01</span>
+            </div>
+          </div>
+
+          <!-- Memory Card 2 -->
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 shadow-lg">
+            <div class="h-72 sm:h-80 rounded-xl overflow-hidden bg-slate-950/70 border border-slate-700/60">
+              <img src="photo_2026-12-05_13-32-22.jpg" alt="Memory 2" class="w-full h-full object-contain" />
+            </div>
+            <div class="pt-3 px-1 flex items-center justify-between">
+              <p class="text-xs font-medium text-slate-200">Sweet smile & good vibes</p>
+              <span class="font-mono text-[11px] text-amber-400/80">#02</span>
+            </div>
+          </div>
+
+          <!-- Memory Card 3 -->
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 shadow-lg">
+            <div class="h-72 sm:h-80 rounded-xl overflow-hidden bg-slate-950/70 border border-slate-700/60">
+              <img src="photo_2026-12-05_13-32-27.jpg" alt="Memory 3" class="w-full h-full object-contain" />
+            </div>
+            <div class="pt-3 px-1 flex items-center justify-between">
+              <p class="text-xs font-medium text-slate-200">Coffee dates & candid looks</p>
+              <span class="font-mono text-[11px] text-amber-400/80">#03</span>
+            </div>
+          </div>
+
+          <!-- Memory Card 4 -->
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 shadow-lg">
+            <div class="h-72 sm:h-80 rounded-xl overflow-hidden bg-slate-950/70 border border-slate-700/60">
+              <img src="photo_2026-12-05_13-34-36.jpg" alt="Memory 4" class="w-full h-full object-contain" />
+            </div>
+            <div class="pt-3 px-1 flex items-center justify-between">
+              <p class="text-xs font-medium text-slate-200">Unfiltered moments</p>
+              <span class="font-mono text-[11px] text-amber-400/80">#04</span>
+            </div>
+          </div>
+
+          <!-- Memory Card 5 -->
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 shadow-lg">
+            <div class="h-72 sm:h-80 rounded-xl overflow-hidden bg-slate-950/70 border border-slate-700/60">
+              <img src="photo_2026-12-05_13-37-11.jpg" alt="Memory 5" class="w-full h-full object-contain" />
+            </div>
+            <div class="pt-3 px-1 flex items-center justify-between">
+              <p class="text-xs font-medium text-slate-200">Side by side</p>
+              <span class="font-mono text-[11px] text-amber-400/80">#05</span>
+            </div>
+          </div>
+
+          <!-- Memory Card 6 -->
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 shadow-lg">
+            <div class="h-72 sm:h-80 rounded-xl overflow-hidden bg-slate-950/70 border border-slate-700/60">
+              <img src="photo_2026-12-05_13-37-15.jpg" alt="Memory 6" class="w-full h-full object-contain" />
+            </div>
+            <div class="pt-3 px-1 flex items-center justify-between">
+              <p class="text-xs font-medium text-slate-200">Here is to many more years</p>
+              <span class="font-mono text-[11px] text-amber-400/80">#06</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. OUR STORY TIMELINE (6 Chapters) -->
+      <section id="section-story" class="reveal-section scroll-mt-20">
+        <div class="text-center mb-10">
+          <p class="font-mono text-xs uppercase tracking-[0.22em] text-amber-400 mb-1.5">04 · Milestones</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-white">Our Story</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">Six chapters that brought us here</p>
+        </div>
+
+        <div class="relative border-l border-slate-800 ml-4 sm:ml-6 space-y-7 pl-6 sm:pl-8">
+          <!-- Chapter 1 -->
+          <div class="relative">
+            <span class="absolute -left-[31px] sm:-left-[39px] top-1 w-3.5 h-3.5 rounded-full bg-amber-400 ring-4 ring-midnight"></span>
+            <span class="font-mono text-[11px] text-amber-400">CHAPTER 01</span>
+            <h3 class="font-serif text-lg font-semibold text-white mt-0.5">Where It Started</h3>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1 leading-relaxed">
+              Just a simple first hello that quietly turned into the best part of my routine.
+            </p>
+          </div>
+
+          <!-- Chapter 2 -->
+          <div class="relative">
+            <span class="absolute -left-[31px] sm:-left-[39px] top-1 w-3.5 h-3.5 rounded-full bg-slate-700 border-2 border-amber-400 ring-4 ring-midnight"></span>
+            <span class="font-mono text-[11px] text-amber-400">CHAPTER 02</span>
+            <h3 class="font-serif text-lg font-semibold text-white mt-0.5">Endless Conversations</h3>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1 leading-relaxed">
+              From random late-night thoughts to real talks about life, goals, and everything in between.
+            </p>
+          </div>
+
+          <!-- Chapter 3 -->
+          <div class="relative">
+            <span class="absolute -left-[31px] sm:-left-[39px] top-1 w-3.5 h-3.5 rounded-full bg-slate-700 border-2 border-amber-400 ring-4 ring-midnight"></span>
+            <span class="font-mono text-[11px] text-amber-400">CHAPTER 03</span>
+            <h3 class="font-serif text-lg font-semibold text-white mt-0.5">That Unmistakable Spark</h3>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1 leading-relaxed">
+              Realizing how effortless everything feels when we're in the same room.
+            </p>
+          </div>
+
+          <!-- Chapter 4 -->
+          <div class="relative">
+            <span class="absolute -left-[31px] sm:-left-[39px] top-1 w-3.5 h-3.5 rounded-full bg-slate-700 border-2 border-amber-400 ring-4 ring-midnight"></span>
+            <span class="font-mono text-[11px] text-amber-400">CHAPTER 04 · 07.02.2026</span>
+            <h3 class="font-serif text-lg font-semibold text-white mt-0.5">Our Special Date</h3>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1 leading-relaxed">
+              The milestone locked into the very front of this page—a date worth remembering always.
+            </p>
+          </div>
+
+          <!-- Chapter 5 -->
+          <div class="relative">
+            <span class="absolute -left-[31px] sm:-left-[39px] top-1 w-3.5 h-3.5 rounded-full bg-slate-700 border-2 border-amber-400 ring-4 ring-midnight"></span>
+            <span class="font-mono text-[11px] text-amber-400">CHAPTER 05</span>
+            <h3 class="font-serif text-lg font-semibold text-white mt-0.5">Growing Stronger</h3>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1 leading-relaxed">
+              Supporting each other's hustle, celebrating small wins, and staying solid through every season.
+            </p>
+          </div>
+
+          <!-- Chapter 6 -->
+          <div class="relative">
+            <span class="absolute -left-[31px] sm:-left-[39px] top-1 w-3.5 h-3.5 rounded-full bg-amber-400 ring-4 ring-midnight"></span>
+            <span class="font-mono text-[11px] text-amber-400">CHAPTER 06 · 05.12</span>
+            <h3 class="font-serif text-lg font-semibold text-white mt-0.5">Celebrating You Today</h3>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1 leading-relaxed">
+              Here's to your birthday, Nora—and all the unwritten chapters still ahead of us.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. OUR PLAYLIST (Working Web Audio Chill Ambient Synth) -->
+      <section id="section-playlist" class="reveal-section scroll-mt-20">
+        <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div>
+              <p class="font-mono text-xs uppercase tracking-[0.22em] text-amber-400 mb-1">05 · Soundtrack</p>
+              <h2 class="font-serif text-2xl font-semibold text-white">Late Night Vibes For Nora</h2>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-800 text-[11px] font-mono text-slate-300 self-start">
+              <span id="audio-status-dot" class="w-2 h-2 rounded-full bg-slate-500"></span>
+              <span id="audio-status-text">Ready to play</span>
+            </span>
+          </div>
+
+          <!-- Active Track Player Card -->
+          <div class="bg-slate-950/80 border border-slate-800/90 rounded-2xl p-4 sm:p-5 flex items-center gap-4 mb-4">
+            <div id="player-disc" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-tr from-amber-500/30 via-slate-800 to-slate-900 border border-amber-500/40 flex items-center justify-center shrink-0">
+              <div class="w-4 h-4 rounded-full bg-amber-400"></div>
+            </div>
+
+            <div class="min-w-0 flex-1">
+              <h3 id="track-title" class="text-sm sm:text-base font-semibold text-white truncate">01. Lover — Taylor Swift</h3>
+              <p id="track-artist" class="text-xs text-slate-400 truncate">Curated for NORA · 05.12</p>
+
+              <!-- Interactive Progress Bar -->
+              <div class="mt-2.5 flex items-center gap-2.5">
+                <span id="track-current" class="font-mono text-[10px] text-slate-400">0:00</span>
+                <div id="track-progress-bar" onclick="seekTrack(event)" role="slider" aria-label="Track progress" aria-valuemin="0" aria-valuemax="221" aria-valuenow="0" tabindex="0" class="flex-1 h-1.5 bg-slate-800 rounded-full overflow-hidden cursor-pointer">
+                  <div id="track-progress" class="h-full bg-amber-400 w-0 transition-all duration-300"></div>
+                </div>
+                <span id="track-duration" class="font-mono text-[10px] text-slate-400">3:41</span>
+              </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+              <button type="button" onclick="prevTrack()" aria-label="Previous Track" class="p-2 rounded-full hover:bg-slate-800 text-slate-300 transition">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+              </button>
+              <button id="play-pause-btn" type="button" onclick="togglePlay()" aria-label="Play or Pause" class="w-11 h-11 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 flex items-center justify-center shadow-lg transition active:scale-95">
+                <svg id="icon-play" class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <svg id="icon-pause" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+              </button>
+              <button type="button" onclick="nextTrack()" aria-label="Next Track" class="p-2 rounded-full hover:bg-slate-800 text-slate-300 transition">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Volume Control -->
+          <div class="flex items-center gap-2.5 px-1 mb-4 text-xs text-slate-400 max-w-[240px]">
+            <svg class="w-4 h-4 text-amber-400/80 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+            </svg>
+            <input id="volume-slider" type="range" min="0" max="100" value="80" oninput="setVolume(this.value)" aria-label="Volume" class="w-full accent-amber-400 cursor-pointer h-1.5 bg-slate-800 rounded-lg" />
+            <span id="volume-label" class="font-mono text-[10px] w-8 text-right">80%</span>
+          </div>
+          <audio id="track-audio-el" class="hidden"></audio>
+
+          <!-- Tracklist -->
+          <div class="space-y-1.5">
+            <button type="button" onclick="selectTrack(0)" class="track-row w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-left text-xs transition">
+              <span class="font-medium text-amber-300">01. Lover — Taylor Swift</span>
+              <span class="font-mono text-slate-400">3:41</span>
+            </button>
+            <button type="button" onclick="selectTrack(1)" class="track-row w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-slate-800/70 border border-transparent text-left text-xs transition">
+              <span class="font-medium text-slate-300">02. Best Part — Daniel Caesar (feat. H.E.R.)</span>
+              <span class="font-mono text-slate-500">3:29</span>
+            </button>
+            <button type="button" onclick="selectTrack(2)" class="track-row w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-slate-800/70 border border-transparent text-left text-xs transition">
+              <span class="font-medium text-slate-300">03. Here With Me — d4vd</span>
+              <span class="font-mono text-slate-500">4:02</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. REASONS I'M GRATEFUL FOR YOU (Interactive Jar) -->
+      <section id="section-jar" class="reveal-section scroll-mt-20">
+        <div class="bg-gradient-to-b from-slate-900/90 to-slate-950 border border-slate-800 rounded-3xl p-6 sm:p-10 text-center shadow-xl">
+          <p class="font-mono text-xs uppercase tracking-[0.22em] text-amber-400 mb-1.5">06 · Gratitude Jar</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-white mb-2">Reasons I Appreciate You</h2>
+          <p class="text-xs sm:text-sm text-slate-400 max-w-md mx-auto mb-8">
+            Tap the button to shake the jar and pull out one of 8 notes written for you.
+          </p>
+
+          <!-- Jar Graphic & Note Card -->
+          <div class="max-w-md mx-auto">
+            <div id="jar-visual" class="w-24 h-28 mx-auto mb-6 rounded-b-3xl rounded-t-xl border-2 border-amber-400/60 bg-amber-500/5 relative flex items-center justify-center shadow-[0_0_30px_rgba(245,158,11,0.12)]">
+              <!-- Jar Lid -->
+              <div class="absolute -top-3 w-16 h-3 rounded-full bg-amber-400"></div>
+              <!-- Little Folded Notes Inside -->
+              <div class="flex flex-wrap gap-1.5 justify-center px-3 pt-2">
+                <span class="w-5 h-2.5 rounded-sm bg-amber-300/70 rotate-12"></span>
+                <span class="w-5 h-2.5 rounded-sm bg-sky-300/60 -rotate-6"></span>
+                <span class="w-5 h-2.5 rounded-sm bg-amber-200/80 rotate-45"></span>
+                <span class="w-5 h-2.5 rounded-sm bg-emerald-300/60 -rotate-12"></span>
+                <span class="w-5 h-2.5 rounded-sm bg-amber-400/80 rotate-6"></span>
+              </div>
+            </div>
+
+            <div id="jar-note-card" class="min-h-[110px] bg-slate-900 border border-amber-500/30 rounded-2xl p-5 flex flex-col items-center justify-center mb-6 transition-all duration-300">
+              <span id="jar-note-index" class="font-mono text-[11px] text-amber-400 mb-1.5">NOTE #1 OF 8</span>
+              <p id="jar-note-text" class="text-sm sm:text-base text-slate-200 font-medium leading-relaxed">
+                "You stay calm and level-headed even when things get hectic—being around you feels like solid ground."
+              </p>
+            </div>
+
+            <button type="button" onclick="shakeGratitudeJar()" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-950 font-semibold text-sm shadow-lg shadow-amber-500/20 transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+              </svg>
+              <span>Shake Jar & Draw Note</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CLOSING BIRTHDAY FOOTER -->
+      <footer class="text-center pt-6 pb-8 border-t border-slate-800/80">
+        <p class="font-mono text-xs tracking-[0.25em] text-amber-400 uppercase mb-2">05 · 12</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-3">Happy Birthday, NORA</h2>
+        <p class="text-xs sm:text-sm text-slate-400 max-w-md mx-auto mb-6">
+          Wishing you a year filled with strength, clarity, and unforgettable memories.
+        </p>
+        <button type="button" onclick="triggerConfetti(90)" class="px-5 py-2.5 rounded-full bg-slate-900 hover:bg-slate-800 border border-amber-500/40 text-amber-300 text-xs font-medium transition">
+          Celebrate Again ✨
+        </button>
+      </footer>
+
+    </div>
+  </main>
+
+  <script>
+    // =========================================================
+    // 1. PASSCODE LOGIC (Code: 07022026)
+    // =========================================================
+    const CORRECT_PASSCODE = "07022026";
+    let enteredCode = "";
+    let isUnlocking = false;
+    let autoFillTimers = [];
+    let passcodeResetTimer = null;
+    let stageTransitionTimer = null;
+    let giftOpenTimer = null;
+
+    const dots = document.querySelectorAll("#passcode-dots .dot");
+    const dotsContainer = document.getElementById("passcode-dots");
+    const feedbackEl = document.getElementById("passcode-feedback");
+
+    function clearPasscodeTimers() {
+      autoFillTimers.forEach((id) => clearTimeout(id));
+      autoFillTimers = [];
+      if (passcodeResetTimer) {
+        clearTimeout(passcodeResetTimer);
+        passcodeResetTimer = null;
+      }
+      if (stageTransitionTimer) {
+        clearTimeout(stageTransitionTimer);
+        stageTransitionTimer = null;
+      }
+    }
+
+    function resetPasscodeFeedback() {
+      feedbackEl.textContent = "Hint: Our special date (DDMMYYYY)";
+      feedbackEl.className = "h-5 text-xs font-mono text-amber-400/80 mb-4";
+    }
+
+    function updateDots() {
+      dots.forEach((dot, idx) => {
+        if (idx < enteredCode.length) {
+          dot.classList.add("bg-amber-400", "border-amber-400", "scale-110");
+          dot.classList.remove("border-slate-600");
+        } else {
+          dot.classList.remove("bg-amber-400", "border-amber-400", "scale-110");
+          dot.classList.add("border-slate-600");
+        }
+      });
+    }
+
+    function pressDigit(digit) {
+      if (isUnlocking || enteredCode.length >= 8) return;
+      ensureAudioContext();
+      if (passcodeResetTimer) {
+        clearTimeout(passcodeResetTimer);
+        passcodeResetTimer = null;
+      }
+      enteredCode += digit;
+      updateDots();
+      if (enteredCode.length < 8) {
+        resetPasscodeFeedback();
+      }
+
+      if (enteredCode.length === 8) {
+        verifyPasscode();
+      }
+    }
+
+    function deleteDigit() {
+      if (isUnlocking || enteredCode.length === 0) return;
+      if (passcodeResetTimer) {
+        clearTimeout(passcodeResetTimer);
+        passcodeResetTimer = null;
+      }
+      enteredCode = enteredCode.slice(0, -1);
+      updateDots();
+      resetPasscodeFeedback();
+    }
+
+    function clearDigits() {
+      if (isUnlocking) return;
+      clearPasscodeTimers();
+      enteredCode = "";
+      updateDots();
+      resetPasscodeFeedback();
+    }
+
+    function autoFillPasscode() {
+      if (isUnlocking) return;
+      ensureAudioContext();
+      clearPasscodeTimers();
+      enteredCode = "";
+      updateDots();
+      resetPasscodeFeedback();
+      const chars = CORRECT_PASSCODE.split("");
+      chars.forEach((ch, i) => {
+        const timerId = setTimeout(() => pressDigit(ch), i * 65);
+        autoFillTimers.push(timerId);
+      });
+    }
+
+    function verifyPasscode() {
+      if (enteredCode === CORRECT_PASSCODE) {
+        isUnlocking = true;
+        clearPasscodeTimers();
+        feedbackEl.textContent = "Access granted! Unlocking...";
+        feedbackEl.className = "h-5 text-xs font-mono text-emerald-400 mb-4";
+        triggerConfetti(50);
+
+        if (!isPlaying) {
+          selectTrack(0);
+        }
+
+        stageTransitionTimer = setTimeout(() => {
+          document.getElementById("stage-passcode").classList.add("hidden");
+          document.getElementById("stage-gift").classList.remove("hidden");
+          isUnlocking = false;
+        }, 550);
+      } else {
+        feedbackEl.textContent = "Incorrect passcode · Try 07022026";
+        feedbackEl.className = "h-5 text-xs font-mono text-rose-400 mb-4";
+        dotsContainer.classList.remove("animate-shake");
+        void dotsContainer.offsetWidth; // trigger reflow
+        dotsContainer.classList.add("animate-shake");
+
+        passcodeResetTimer = setTimeout(() => {
+          enteredCode = "";
+          updateDots();
+          passcodeResetTimer = null;
+        }, 500);
+      }
+    }
+
+    // Physical Keyboard Support on Lock Screen
+    document.addEventListener("keydown", (e) => {
+      const lockVisible = !document.getElementById("stage-passcode").classList.contains("hidden");
+      if (!lockVisible) return;
+
+      if (e.key >= "0" && e.key <= "9") {
+        e.preventDefault();
+        pressDigit(e.key);
+      } else if (e.key === "Backspace") {
+        e.preventDefault();
+        deleteDigit();
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        clearDigits();
+      }
+    });
+
+    // =========================================================
+    // 2. GIFT BOX REVEAL
+    // =========================================================
+    let giftOpened = false;
+    function openGiftBox() {
+      if (giftOpened) return;
+      giftOpened = true;
+
+      const lid = document.getElementById("gift-lid");
+      const btn = document.getElementById("gift-box-btn");
+      btn.classList.remove("gift-float");
+      lid.classList.add("lid-opened");
+
+      triggerConfetti(110);
+
+      giftOpenTimer = setTimeout(() => {
+        document.getElementById("stage-gift").classList.add("hidden");
+        const mainStage = document.getElementById("stage-main");
+        mainStage.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "auto" });
+        initScrollReveal();
+        giftOpenTimer = null;
+      }, 900);
+    }
+
+    function relockPage() {
+      clearPasscodeTimers();
+      if (giftOpenTimer) {
+        clearTimeout(giftOpenTimer);
+        giftOpenTimer = null;
+      }
+      isUnlocking = false;
+      giftOpened = false;
+      enteredCode = "";
+      updateDots();
+      resetPasscodeFeedback();
+      currentTrack = 0;
+      trackElapsed = 0;
+      chordStep = 0;
+      if (trackAudioEl && trackAudioEl.readyState > 0) {
+        trackAudioEl.currentTime = 0;
+      }
+      stopAudio();
+      document.getElementById("gift-lid").classList.remove("lid-opened");
+      document.getElementById("gift-box-btn").classList.add("gift-float");
+      document.getElementById("stage-main").classList.add("hidden");
+      document.getElementById("stage-gift").classList.add("hidden");
+      document.getElementById("stage-passcode").classList.remove("hidden");
+    }
+
+    // =========================================================
+    // 3. INTERACTIVE KEEPSAKE RECORDS
+    // =========================================================
+    const keepsakes = [
+      {
+        title: "Midnight Coffee",
+        tag: "TRACK 01 / 04",
+        body: "Whether we're talking about big plans or nothing at all, time always slows down in the best way when I'm around you."
+      },
+      {
+        title: "Long Drives",
+        tag: "TRACK 02 / 04",
+        body: "Good music, open roads, and no rush to be anywhere else—some of my favorite memories are the simplest ones with you."
+      },
+      {
+        title: "Your Calm",
+        tag: "TRACK 03 / 04",
+        body: "You have a quiet confidence and patience that makes everything feel lighter, even when life gets loud."
+      },
+      {
+        title: "Next Chapter",
+        tag: "TRACK 04 / 04",
+        body: "05.12 marks another year of your story, Nora. Whatever you chase this year, know that I'm always in your corner."
+      }
+    ];
+    function openKeepsake(index) {
+      const item = keepsakes[index];
+      document.getElementById("keepsake-title").textContent = item.title;
+      document.getElementById("keepsake-tag").textContent = item.tag;
+      document.getElementById("keepsake-body").textContent = item.body;
+
+      document.querySelectorAll(".keepsake-card").forEach((card, idx) => {
+        if (idx === index) {
+          card.classList.add("border-amber-500/60", "ring-1", "ring-amber-400/40", "bg-slate-900");
+          card.classList.remove("bg-slate-900/80", "border-slate-800");
+        } else {
+          card.classList.remove("border-amber-500/60", "ring-1", "ring-amber-400/40", "bg-slate-900");
+          card.classList.add("bg-slate-900/80", "border-slate-800");
+        }
+      });
+    }
+
+    // =========================================================
+    // 4. GRATITUDE JAR (8 REASONS)
+    // =========================================================
+    const gratitudeNotes = [
+      "You stay calm and level-headed even when things get hectic—being around you feels like solid ground.",
+      "Your sense of humor always shows up at the exact moment I need a real laugh.",
+      "You listen without judging and remember the smallest details people mention in passing.",
+      "The quiet dedication you put into your goals inspires me more than you realize.",
+      "You make ordinary days—grabbing food, running errands, just hanging out—genuinely memorable.",
+      "You treat people with real respect and kindness, never looking for credit.",
+      "I always feel safe being 100% myself when I'm talking to you.",
+      "Out of everyone in the world, I'm grateful I get to celebrate 05.12 with you, Nora."
+    ];
+    let currentJarIdx = 0;
+    let jarAnimTimer = null;
+
+    function shakeGratitudeJar() {
+      const jar = document.getElementById("jar-visual");
+      const noteCard = document.getElementById("jar-note-card");
+
+      jar.classList.remove("animate-jar");
+      void jar.offsetWidth;
+      jar.classList.add("animate-jar");
+
+      // Pick a different note
+      currentJarIdx = (currentJarIdx + 1) % gratitudeNotes.length;
+
+      noteCard.style.opacity = "0.35";
+      noteCard.style.transform = "scale(0.97)";
+
+      if (jarAnimTimer) clearTimeout(jarAnimTimer);
+      jarAnimTimer = setTimeout(() => {
+        document.getElementById("jar-note-index").textContent = `NOTE #${currentJarIdx + 1} OF ${gratitudeNotes.length}`;
+        document.getElementById("jar-note-text").textContent = `"${gratitudeNotes[currentJarIdx]}"`;
+        noteCard.style.opacity = "1";
+        noteCard.style.transform = "scale(1)";
+        jarAnimTimer = null;
+      }, 220);
+    }
+
+    // =========================================================
+    // 5. MINI AUDIO PLAYER
+    // =========================================================
+    const tracks = [
+      {
+        title: "01. Lover — Taylor Swift",
+        src: "soul-voice-studio-lover-by-taylor-swift.m4a",
+        durationSec: 221,
+        durationStr: "3:41",
+        chords: [
+          [196.00, 246.94, 293.66, 392.00], // G
+          [146.83, 220.00, 293.66, 369.99], // D
+          [130.81, 196.00, 261.63, 329.63], // C
+          [196.00, 246.94, 293.66, 392.00]  // G
+        ],
+        melody: [493.88, 587.33, 523.25, 493.88]
+      },
+      {
+        title: "02. Best Part — Daniel Caesar (feat. H.E.R.)",
+        src: "02 Daniel Caesar - Best Part (feat. H.E.R.).mp3",
+        durationSec: 209,
+        durationStr: "3:29",
+        chords: [
+          [146.83, 220.00, 277.18, 369.99], // Dmaj7
+          [220.00, 261.63, 329.63, 392.00], // Am7
+          [196.00, 246.94, 293.66, 369.99], // Gmaj7
+          [233.08, 293.66, 349.23, 440.00]  // Bbmaj7
+        ],
+        melody: [554.37, 523.25, 493.88, 587.33]
+      },
+      {
+        title: "03. Here With Me — d4vd",
+        src: "d4vd - Here With Me.mp3",
+        durationSec: 242,
+        durationStr: "4:02",
+        chords: [
+          [261.63, 329.63, 392.00, 493.88], // Cmaj7
+          [196.00, 246.94, 293.66, 392.00], // G
+          [220.00, 261.63, 329.63, 392.00], // Am7
+          [174.61, 220.00, 261.63, 329.63]  // Fmaj7
+        ],
+        melody: [659.25, 587.33, 523.25, 440.00]
+      }
+    ];
+
+    let currentTrack = 0;
+    let isPlaying = false;
+    let trackElapsed = 0;
+    let playerTimer = null;
+    let audioCtx = null;
+    let masterGain = null;
+    let synthFilter = null;
+    let chordInterval = null;
+    let chordStep = 0;
+    let userVolume = 0.8;
+    let usingTrackFile = false;
+    const trackAudioEl = document.getElementById("track-audio-el");
+
+    let audioResumePending = false;
+
+    function ensureAudioContext() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return false;
+
+      if (!audioCtx) {
+        audioCtx = new AudioCtx();
+        synthFilter = audioCtx.createBiquadFilter();
+        synthFilter.type = "lowpass";
+        synthFilter.frequency.setValueAtTime(1400, audioCtx.currentTime);
+
+        masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime(userVolume, audioCtx.currentTime);
+
+        synthFilter.connect(masterGain);
+        masterGain.connect(audioCtx.destination);
+      }
+
+      if (audioCtx.state === "suspended") {
+        audioResumePending = true;
+        audioCtx.resume().then(() => {
+          audioResumePending = false;
+          updatePlayerUI();
+        }).catch(() => {
+          audioResumePending = false;
+          updatePlayerUI();
+        });
+      }
+      return true;
+    }
+
+    function setVolume(val) {
+      userVolume = Math.max(0, Math.min(1, Number(val) / 100));
+      const label = document.getElementById("volume-label");
+      if (label) label.textContent = `${Math.round(userVolume * 100)}%`;
+
+      if (trackAudioEl) {
+        trackAudioEl.volume = userVolume;
+      }
+      if (audioCtx && masterGain && isPlaying && !usingTrackFile) {
+        const now = audioCtx.currentTime;
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setValueAtTime(Math.max(0.0001, userVolume), now);
+      }
+    }
+
+    function playAmbientChord() {
+      if (usingTrackFile || !isPlaying) return;
+      try {
+        if (!ensureAudioContext()) return;
+
+        const now = audioCtx.currentTime;
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+        masterGain.gain.linearRampToValueAtTime(userVolume, now + 0.08);
+
+        const track = tracks[currentTrack];
+        const stepIdx = chordStep % track.chords.length;
+        const chord = track.chords[stepIdx];
+        const melodyNote = track.melody[stepIdx];
+        chordStep++;
+
+        // Warm electric-piano style chord voices
+        chord.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = i === 0 ? "triangle" : "sine";
+          osc.frequency.setValueAtTime(freq, now);
+
+          const peak = i === 0 ? 0.14 : 0.10;
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(peak, now + 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.85);
+
+          osc.connect(gain);
+          gain.connect(synthFilter);
+          osc.start(now);
+          osc.stop(now + 2.95);
+        });
+
+        // Soft chime melody accent mid-bar
+        const melOsc = audioCtx.createOscillator();
+        const melGain = audioCtx.createGain();
+        melOsc.type = "sine";
+        melOsc.frequency.setValueAtTime(melodyNote, now + 0.75);
+
+        melGain.gain.setValueAtTime(0.0001, now + 0.75);
+        melGain.gain.linearRampToValueAtTime(0.075, now + 0.85);
+        melGain.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
+
+        melOsc.connect(melGain);
+        melGain.connect(synthFilter);
+        melOsc.start(now + 0.75);
+        melOsc.stop(now + 2.3);
+      } catch (e) {
+        // Fallback silently if audio blocked
+      }
+    }
+
+    function fadeOutAudio() {
+      if (audioCtx && masterGain) {
+        const now = audioCtx.currentTime;
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+        masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.08);
+      }
+    }
+
+    function stopAudio() {
+      isPlaying = false;
+      if (playerTimer) {
+        clearInterval(playerTimer);
+        playerTimer = null;
+      }
+      if (chordInterval) {
+        clearInterval(chordInterval);
+        chordInterval = null;
+      }
+      if (usingTrackFile && trackAudioEl) {
+        trackAudioEl.pause();
+      }
+      fadeOutAudio();
+      updatePlayerUI();
+    }
+
+    function formatTime(sec) {
+      const safeSec = Math.max(0, Math.floor(sec || 0));
+      const m = Math.floor(safeSec / 60);
+      const s = safeSec % 60;
+      return `${m}:${s < 10 ? "0" : ""}${s}`;
+    }
+
+    function getActiveDuration() {
+      if (usingTrackFile && trackAudioEl && Number.isFinite(trackAudioEl.duration) && trackAudioEl.duration > 0) {
+        return Math.floor(trackAudioEl.duration);
+      }
+      return tracks[currentTrack].durationSec;
+    }
+
+    function updatePlayerUI() {
+      const track = tracks[currentTrack];
+      const totalSec = getActiveDuration();
+      document.getElementById("track-title").textContent = track.title;
+      document.getElementById("track-duration").textContent = formatTime(totalSec);
+      document.getElementById("track-current").textContent = formatTime(trackElapsed);
+
+      const pct = totalSec > 0 ? Math.min(100, (trackElapsed / totalSec) * 100) : 0;
+      document.getElementById("track-progress").style.width = `${pct}%`;
+
+      const slider = document.getElementById("track-progress-bar");
+      if (slider) {
+        slider.setAttribute("aria-valuemax", String(totalSec));
+        slider.setAttribute("aria-valuenow", String(trackElapsed));
+      }
+
+      const disc = document.getElementById("player-disc");
+      const iconPlay = document.getElementById("icon-play");
+      const iconPause = document.getElementById("icon-pause");
+      const statusDot = document.getElementById("audio-status-dot");
+      const statusText = document.getElementById("audio-status-text");
+
+      if (isPlaying) {
+        disc.classList.add("vinyl-spin");
+        iconPlay.classList.add("hidden");
+        iconPause.classList.remove("hidden");
+        statusDot.className = "w-2 h-2 rounded-full bg-amber-400 animate-ping";
+        if (usingTrackFile) {
+          statusText.textContent = "Playing audio track";
+        } else if (audioCtx && audioCtx.state === "suspended" && !audioResumePending) {
+          statusText.textContent = "Audio blocked — click Play";
+        } else {
+          statusText.textContent = "Playing chill synth";
+        }
+      } else {
+        disc.classList.remove("vinyl-spin");
+        iconPlay.classList.remove("hidden");
+        iconPause.classList.add("hidden");
+        statusDot.className = "w-2 h-2 rounded-full bg-slate-500";
+        statusText.textContent = trackElapsed > 0 ? "Paused" : "Ready to play";
+      }
+
+      document.querySelectorAll(".track-row").forEach((row, i) => {
+        if (i === currentTrack) {
+          row.className = "track-row w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-left text-xs transition";
+          row.firstElementChild.className = "font-medium text-amber-300";
+        } else {
+          row.className = "track-row w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-slate-800/70 border border-transparent text-left text-xs transition";
+          row.firstElementChild.className = "font-medium text-slate-300";
+        }
+      });
+    }
+
+    function startSynthPlayback() {
+      usingTrackFile = false;
+      if (playerTimer) clearInterval(playerTimer);
+      if (chordInterval) clearInterval(chordInterval);
+      ensureAudioContext();
+      playAmbientChord();
+      chordInterval = setInterval(playAmbientChord, 2800);
+      playerTimer = setInterval(() => {
+        trackElapsed++;
+        if (trackElapsed >= tracks[currentTrack].durationSec) {
+          nextTrack();
+        } else {
+          updatePlayerUI();
+        }
+      }, 1000);
+      updatePlayerUI();
+    }
+
+    function startTrackPlayback() {
+      if (playerTimer) {
+        clearInterval(playerTimer);
+        playerTimer = null;
+      }
+      if (chordInterval) {
+        clearInterval(chordInterval);
+        chordInterval = null;
+      }
+
+      const track = tracks[currentTrack];
+      if (track.src && !track.srcFailed && trackAudioEl) {
+        usingTrackFile = true;
+        fadeOutAudio();
+        if (trackAudioEl.dataset.trackSrc !== track.src) {
+          trackAudioEl.src = encodeURI(track.src);
+          trackAudioEl.dataset.trackSrc = track.src;
+        }
+        trackAudioEl.volume = userVolume;
+        trackAudioEl.onloadedmetadata = () => {
+          if (trackElapsed > 0 && Math.abs((trackAudioEl.currentTime || 0) - trackElapsed) > 1) {
+            trackAudioEl.currentTime = trackElapsed;
+          }
+          updatePlayerUI();
+        };
+        trackAudioEl.onended = () => nextTrack();
+        trackAudioEl.onerror = () => {
+          if (isPlaying) {
+            track.srcFailed = true;
+            startSynthPlayback();
+          }
+        };
+        trackAudioEl.play().then(() => {
+          if (!isPlaying) {
+            trackAudioEl.pause();
+            return;
+          }
+          updatePlayerUI();
+        }).catch((err) => {
+          if (err && err.name === "NotAllowedError") {
+            showToast("Tap Play again to allow audio");
+          } else if (isPlaying) {
+            track.srcFailed = true;
+            startSynthPlayback();
+          }
+        });
+        playerTimer = setInterval(() => {
+          if (!trackAudioEl.paused) {
+            trackElapsed = Math.floor(trackAudioEl.currentTime || 0);
+            updatePlayerUI();
+          }
+        }, 500);
+        updatePlayerUI();
+        return;
+      }
+
+      startSynthPlayback();
+    }
+
+    function togglePlay() {
+      isPlaying = !isPlaying;
+      if (playerTimer) {
+        clearInterval(playerTimer);
+        playerTimer = null;
+      }
+      if (chordInterval) {
+        clearInterval(chordInterval);
+        chordInterval = null;
+      }
+
+      if (isPlaying) {
+        startTrackPlayback();
+      } else {
+        if (usingTrackFile && trackAudioEl) {
+          trackAudioEl.pause();
+        } else {
+          fadeOutAudio();
+        }
+        updatePlayerUI();
+      }
+    }
+
+    function selectTrack(idx) {
+      if (trackAudioEl && !trackAudioEl.paused) {
+        trackAudioEl.pause();
+      }
+      currentTrack = idx;
+      trackElapsed = 0;
+      chordStep = 0;
+      if (trackAudioEl && trackAudioEl.dataset.trackSrc === tracks[idx].src && trackAudioEl.readyState > 0) {
+        trackAudioEl.currentTime = 0;
+      }
+      isPlaying = true;
+      startTrackPlayback();
+    }
+
+    function seekTrack(event) {
+      const bar = document.getElementById("track-progress-bar");
+      if (!bar) return;
+      const rect = bar.getBoundingClientRect();
+      if (rect.width <= 0) return;
+      const ratio = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+      const totalSec = getActiveDuration();
+      trackElapsed = Math.floor(ratio * totalSec);
+      if (usingTrackFile && trackAudioEl && Number.isFinite(trackAudioEl.duration)) {
+        trackAudioEl.currentTime = trackElapsed;
+      }
+      updatePlayerUI();
+    }
+
+    function nextTrack() {
+      selectTrack((currentTrack + 1) % tracks.length);
+    }
+
+    function prevTrack() {
+      selectTrack((currentTrack - 1 + tracks.length) % tracks.length);
+    }
+
+    // =========================================================
+    // 6. TOAST NOTIFICATION
+    // =========================================================
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0");
+      toast.classList.add("opacity-100");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("opacity-100");
+        toast.classList.add("opacity-0");
+        toastTimer = null;
+      }, 2600);
+    }
+
+    // =========================================================
+    // 7. SCROLL REVEAL & CONFETTI ENGINE
+    // =========================================================
+    let revealObserver = null;
+
+    function initScrollReveal() {
+      const sections = document.querySelectorAll(".reveal-section");
+      if (!("IntersectionObserver" in window)) {
+        sections.forEach(sec => sec.classList.add("visible"));
+        return;
+      }
+
+      if (revealObserver) {
+        revealObserver.disconnect();
+      }
+
+      revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.05 });
+
+      sections.forEach(sec => revealObserver.observe(sec));
+    }
+
+    const bgCanvas = document.getElementById("bg-ambient-canvas");
+    const bgCtx = bgCanvas.getContext("2d");
+    const canvas = document.getElementById("confetti-canvas");
+    const ctx = canvas.getContext("2d");
+    let bgBokeh = [];
+    let particles = [];
+    let confettiAnimId = null;
+
+    function initAmbientBackground() {
+      const count = Math.min(42, Math.max(22, Math.floor(window.innerWidth / 34)));
+      const palette = [
+        { r: 251, g: 191, b: 36 },  // warm gold
+        { r: 254, g: 243, b: 199 }, // champagne
+        { r: 244, g: 114, b: 182 }, // soft rose
+        { r: 125, g: 211, b: 252 }  // twilight sky
+      ];
+      bgBokeh = Array.from({ length: count }, (_, idx) => {
+        const isStar = idx % 3 === 0;
+        const c = palette[idx % palette.length];
+        return {
+          x: Math.random() * bgCanvas.width,
+          y: Math.random() * bgCanvas.height,
+          r: isStar ? (1.2 + Math.random() * 1.8) : (4 + Math.random() * 18),
+          vy: -(0.12 + Math.random() * 0.28),
+          vx: (Math.random() - 0.5) * 0.16,
+          baseAlpha: isStar ? (0.2 + Math.random() * 0.35) : (0.03 + Math.random() * 0.06),
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.012 + Math.random() * 0.02,
+          isStar,
+          color: c
+        };
+      });
+    }
+
+    function animateAmbientBackground() {
+      bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+      for (let i = 0; i < bgBokeh.length; i++) {
+        const b = bgBokeh[i];
+        b.x += b.vx;
+        b.y += b.vy;
+        b.phase += b.speed;
+
+        if (b.y < -30) {
+          b.y = bgCanvas.height + 30;
+          b.x = Math.random() * bgCanvas.width;
+        }
+        if (b.x < -30) b.x = bgCanvas.width + 30;
+        if (b.x > bgCanvas.width + 30) b.x = -30;
+
+        const alpha = b.baseAlpha * (0.65 + 0.35 * Math.sin(b.phase));
+        const rgb = `${b.color.r}, ${b.color.g}, ${b.color.b}`;
+
+        if (b.isStar) {
+          // Subtle 4-point birthday sparkle
+          bgCtx.save();
+          bgCtx.translate(b.x, b.y);
+          bgCtx.fillStyle = `rgba(${rgb}, ${alpha})`;
+          bgCtx.beginPath();
+          const s = b.r * 2.2;
+          bgCtx.moveTo(0, -s);
+          bgCtx.quadraticCurveTo(0, 0, s, 0);
+          bgCtx.quadraticCurveTo(0, 0, 0, s);
+          bgCtx.quadraticCurveTo(0, 0, -s, 0);
+          bgCtx.quadraticCurveTo(0, 0, 0, -s);
+          bgCtx.fill();
+          bgCtx.restore();
+        } else {
+          // Soft celebratory bokeh orb
+          const grad = bgCtx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
+          grad.addColorStop(0, `rgba(${rgb}, ${alpha})`);
+          grad.addColorStop(1, `rgba(${rgb}, 0)`);
+          bgCtx.fillStyle = grad;
+          bgCtx.beginPath();
+          bgCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+          bgCtx.fill();
+        }
+      }
+      requestAnimationFrame(animateAmbientBackground);
+    }
+
+    function resizeCanvas() {
+      bgCanvas.width = window.innerWidth;
+      bgCanvas.height = window.innerHeight;
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      initAmbientBackground();
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+    animateAmbientBackground();
+
+    function triggerConfetti(count = 70) {
+      const colors = ["#fbbf24", "#f59e0b", "#fef3c7", "#38bdf8", "#e2e8f0"];
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: canvas.width * (0.2 + Math.random() * 0.6),
+          y: canvas.height * 0.45,
+          vx: (Math.random() - 0.5) * 11,
+          vy: (Math.random() - 1.15) * 12,
+          size: 4 + Math.random() * 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          alpha: 1,
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 10
+        });
+      }
+      if (particles.length > 350) {
+        particles = particles.slice(-350);
+      }
+      if (!confettiAnimId) animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.28; // gravity
+        p.alpha -= 0.012;
+        p.rot += p.vRot;
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        ctx.restore();
+      });
+
+      particles = particles.filter(p => p.alpha > 0);
+      if (particles.length > 0) {
+        confettiAnimId = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiAnimId = null;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+  </script>
+</body>
+</html>
