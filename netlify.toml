@@ -1,0 +1,12 @@
+[build]
+  publish = "."
+
+[[redirects]]
+  from = "/happy_birthday_nora.html"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/happy_birthday_nora"
+  to = "/"
+  status = 301
