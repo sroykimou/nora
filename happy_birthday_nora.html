@@ -893,6 +893,9 @@
       currentTrack = 0;
       trackElapsed = 0;
       chordStep = 0;
+      if (trackAudioEl && trackAudioEl.readyState > 0) {
+        trackAudioEl.currentTime = 0;
+      }
       stopAudio();
       document.getElementById("gift-lid").classList.remove("lid-opened");
       document.getElementById("gift-box-btn").classList.add("gift-float");
@@ -989,7 +992,7 @@
     const tracks = [
       {
         title: "01. Lover — Taylor Swift",
-        src: "3 Lover.flac",
+        src: "soul-voice-studio-lover-by-taylor-swift.m4a",
         durationSec: 221,
         durationStr: "3:41",
         chords: [
@@ -1269,10 +1272,14 @@
         if (trackAudioEl.dataset.trackSrc !== track.src) {
           trackAudioEl.src = encodeURI(track.src);
           trackAudioEl.dataset.trackSrc = track.src;
-          trackAudioEl.currentTime = trackElapsed;
         }
         trackAudioEl.volume = userVolume;
-        trackAudioEl.onloadedmetadata = () => updatePlayerUI();
+        trackAudioEl.onloadedmetadata = () => {
+          if (trackElapsed > 0 && Math.abs((trackAudioEl.currentTime || 0) - trackElapsed) > 1) {
+            trackAudioEl.currentTime = trackElapsed;
+          }
+          updatePlayerUI();
+        };
         trackAudioEl.onended = () => nextTrack();
         trackAudioEl.onerror = () => {
           if (isPlaying) {
@@ -1337,6 +1344,9 @@
       currentTrack = idx;
       trackElapsed = 0;
       chordStep = 0;
+      if (trackAudioEl && trackAudioEl.dataset.trackSrc === tracks[idx].src && trackAudioEl.readyState > 0) {
+        trackAudioEl.currentTime = 0;
+      }
       isPlaying = true;
       startTrackPlayback();
     }
@@ -1382,7 +1392,7 @@
     }
 
     // =========================================================
-    // 8. SCROLL REVEAL & CONFETTI ENGINE
+    // 7. SCROLL REVEAL & CONFETTI ENGINE
     // =========================================================
     let revealObserver = null;
 
